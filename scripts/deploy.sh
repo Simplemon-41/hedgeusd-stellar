@@ -13,6 +13,7 @@ command -v stellar >/dev/null || {
   curl -fsSL -o /tmp/stellar.tar.gz https://github.com/stellar/stellar-cli/releases/download/v28.1.0/stellar-cli-28.1.0-x86_64-unknown-linux-gnu.tar.gz
   mkdir -p "$HOME/.local/bin" && tar --no-same-owner -xzf /tmp/stellar.tar.gz -C "$HOME/.local/bin"
 }
+stellar --version >/dev/null 2>&1 || { command -v apt-get >/dev/null && apt-get update -qq && apt-get install -y -qq libdbus-1-3; }
 command -v cargo >/dev/null || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
 rustup target add wasm32v1-none >/dev/null 2>&1 || true
 
