@@ -75,6 +75,8 @@ echo "== alice redeems half her hUSD =="
 HALF=$(( ${MINT_A//\"/} / 2 ))
 REDEEMED=$(inv --source hedge-alice -- redeem --user "$ALICE" --husd_amount "$HALF" | tail -1)
 echo "redeemed_xlm_stroops=$REDEEMED"
+echo "== keeper rebalances hedge to remaining collateral 5000 XLM =="
+inv --source hedge-keeper -- attest_hedge --keeper "$KEEPER" --short_xlm $((5000*X)) --entry_price "$SHOCK" >/dev/null
 PROOF_FINAL=$(inv --source hedge-admin -- proof_of_hedge | tail -1)
 echo "proof_final=$PROOF_FINAL"
 LEDGER=$(curl -s -X POST -H 'content-type: application/json' \
