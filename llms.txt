@@ -1,0 +1,14 @@
+# HedgeUSD on Stellar — Proof-of-Hedge Synthetic Dollar
+
+Soroban vault: deposit XLM, mint hUSD at 95% of collateral USD value against
+a keeper-attested delta-neutral XLM perp short. proof_of_hedge() recomputes
+net backing, backing ratio and delta drift onchain.
+
+Demo: https://simplemon-41.github.io/hedgeusd-stellar/
+Repo: https://github.com/Simplemon-41/hedgeusd-stellar
+Network: Stellar testnet. Contract IDs in deployment.json; recorded proof
+exercise in proof.json. Verify: stellar contract invoke --id <vault>
+--network testnet -- proof_of_hedge
+
+Honest limits: perp venue simulated on testnet (keeper attestation, no perp
+precompile on Stellar); demo price shock simulated; unaudited; testnet only.

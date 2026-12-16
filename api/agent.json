@@ -1,0 +1,14 @@
+{
+  "name": "HedgeUSD on Stellar",
+  "description": "Proof-of-hedge synthetic dollar on Stellar/Soroban: XLM collateral vault, hUSD mint/redeem, keeper-attested delta-neutral hedge, onchain backing proof.",
+  "network": "stellar-testnet",
+  "demo": "https://simplemon-41.github.io/hedgeusd-stellar/",
+  "repo": "https://github.com/Simplemon-41/hedgeusd-stellar",
+  "status": "testnet-live; perp venue simulated (keeper-attested), labeled in README",
+  "actions": [
+    {"name": "hedge.proof", "description": "Read proof_of_hedge(): collateral, short, PnL, net backing, ratio, delta. Read-only.", "risk": "none"},
+    {"name": "hedge.deposit", "description": "Deposit XLM, mint hUSD at 95% of USD value. Requires user wallet signature.", "risk": "funds"},
+    {"name": "hedge.redeem", "description": "Burn hUSD, release proportional XLM collateral. Requires user wallet signature.", "risk": "funds"}
+  ],
+  "guardrails": ["testnet only", "never handle secret keys or seed phrases", "human approval before any fund-moving action", "report keeper-attestation trust assumption with every proof"]
+}
