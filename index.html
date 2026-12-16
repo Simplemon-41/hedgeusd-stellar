@@ -1,208 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HedgeUSD on Stellar — Proof-of-Hedge Synthetic Dollar</title>
-<meta name="description" content="HedgeUSD on Stellar: deposit XLM into a Soroban vault, mint a synthetic dollar against a delta-neutral hedge, and verify the backing onchain with proof_of_hedge. Stellar Hacks: Full Orbit.">
-<meta property="og:title" content="HedgeUSD on Stellar — Proof-of-Hedge Synthetic Dollar">
-<meta property="og:description" content="A synthetic dollar on Stellar whose hedge backing is recomputed onchain by the vault contract.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HedgeUSD on Stellar — HedgeUSD on Stellar</title>
+<meta name="description" content="Proof-of-hedge synthetic dollar on Stellar: XLM collateral, keeper-attested delta-neutral hedge, onchain backing proof.">
+<meta property="og:title" content="HedgeUSD on Stellar — HedgeUSD on Stellar">
+<meta property="og:description" content="Proof-of-hedge synthetic dollar on Stellar: XLM collateral, keeper-attested delta-neutral hedge, onchain backing proof.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/banner-1280x640.png">
+<meta property="og:image" content="./assets/banner-1280x640.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="assets/banner-x-1500x500.png">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/logo-512.png">
-<style>
-:root{--bg:#06121a;--bg2:#0a1d28;--card:#0c2230;--line:#17455c;--txt:#e8f4f8;--mut:#9fc3d2;--acc:#34d399;--acc2:#22d3ee;--warn:#fbbf24}
-*{box-sizing:border-box;margin:0}
-body{background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
-a{color:var(--acc2)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(6,18,26,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-.nav{display:flex;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
-.logo img{width:36px;height:36px;border-radius:9px}
-.logo span{color:var(--acc)}
-.nav nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-.nav nav a{color:var(--mut);text-decoration:none}
-.nav nav a:hover{color:var(--txt)}
-.hero{padding:72px 0 48px;text-align:left}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.badge{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-.badge.b2{color:var(--acc2)}.badge.b3{color:var(--warn)}
-h1{font-size:clamp(38px,7vw,64px);line-height:1.05;letter-spacing:-1.5px}
-h1 .grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(17px,2.6vw,21px);color:var(--mut);max-width:760px;margin:20px 0 28px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
-.btn.primary{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#052e22}
-.btn.ghost{border:1px solid var(--line);color:var(--txt)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:44px 0 8px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.stat b{font-size:30px;color:var(--acc)}
-.stat p{color:var(--mut);font-size:14px}
-section{padding:52px 0}
-h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.8px;margin-bottom:14px}
-.sub{color:var(--mut);max-width:780px;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card h3{margin-bottom:8px;font-size:19px}
-.card p{color:var(--mut);font-size:15px}
-.num{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#052e22;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
-.demo-tag{display:inline-block;background:var(--warn);color:#3a2a00;font-weight:800;font-size:12px;letter-spacing:.08em;padding:3px 12px;border-radius:999px;text-transform:uppercase}
-.rows{margin-top:20px;display:grid;gap:12px}
-.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding-bottom:10px;flex-wrap:wrap}
-.row span{color:var(--mut)}
-.row b{font-variant-numeric:tabular-nums}
-.bar{height:14px;background:#12303f;border-radius:999px;overflow:hidden;margin-top:18px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .8s}
-code{background:#12303f;padding:2px 8px;border-radius:6px;font-size:14px;word-break:break-all}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--acc)}
-td{color:var(--mut)}td:first-child{color:var(--txt)}
-.arch{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:#081a25;border:1px solid var(--line);border-radius:16px;padding:22px;overflow-x:auto;white-space:pre;color:var(--mut)}
-.road{display:grid;gap:14px}
-.phase{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;flex-wrap:wrap}
-.phase b{min-width:170px;color:var(--acc)}
-.phase p{color:var(--mut);flex:1;min-width:240px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
-summary{font-weight:700;cursor:pointer}
-details p{color:var(--mut);margin-top:10px}
-footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mut);font-size:14px}
-@media(max-width:640px){.hero{padding:44px 0 32px}.nav nav{display:none}}
-
-.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
-input[type=range]{width:100%}
-.live-tag{display:inline-block;background:var(--acc);color:#052e22;font-weight:800;font-size:12px;letter-spacing:.08em;padding:3px 12px;border-radius:999px;text-transform:uppercase}
-</style>
+<meta name="twitter:image" content="./assets/banner-x-1500x500.png">
+<link rel="icon" type="image/png" href="./assets/favicon.png">
+<link rel="stylesheet" href="./style.css">
 </head>
-<body>
-<header><div class="wrap nav">
-<div class="logo"><img src="assets/logo-512.png" alt="HedgeUSD logo">Hedge<span>USD</span>&nbsp;<small style="color:var(--mut);font-size:14px">on Stellar</small></div>
-<nav><a href="#how">How it works</a><a href="#proof">Proof of hedge</a><a href="#sim">Shock simulator</a><a href="#arch">Architecture</a><a href="#faq">FAQ</a></nav>
-</div></header>
-
+<body data-base="./">
+<header class="top"><div class="wrap nav">
+<a class="logo" href="./"><img src="./assets/logo-512.png" alt="HedgeUSD logo">Hedge<span>USD</span><small>on Stellar</small></a>
+<div class="sp">
+<a class="btn primary" href="./api/">API</a>
+<button class="btn" id="menu-btn" aria-haspopup="menu">☰ MENU ▾</button>
+<button class="btn" id="wallet-btn">Connect Wallet</button>
+<div class="menu" id="menu" role="menu" aria-label="Site menu"><div class="grp"><h4>Produk</h4><a href="./vault/"><b>Vault</b><small>Deposit XLM, mint hUSD</small></a><a href="./proof/"><b>Proof of Hedge</b><small>Backing ratio, recomputed onchain</small></a><a href="./keeper/"><b>Keeper</b><small>Attest short, settle PnL, rebalance</small></a><a href="./risk/"><b>Risk</b><small>Shock simulator, limits, failure modes</small></a></div><div class="grp"><h4>Token & Dana</h4><a href="./husd/"><b>hUSD Token</b><small>Supply, ratio, contract IDs</small></a><a href="./faucet/"><b>Faucet</b><small>Free testnet XLM (friendbot)</small></a><a class="soon" aria-disabled="true"><b>Swap<span class="soon-tag">SOON</span></b><small>SOON — not live yet</small></a><a href="./transfer/"><b>Transfer</b><small>Send hUSD to a wallet</small></a></div><div class="grp"><h4>Akun</h4><a href="./profile/"><b>Profile</b><small>Wallet & HedgeUSD ID status</small></a><a href="./wallet/"><b>Wallet</b><small>Freighter / Varial connection</small></a><a href="./settings/"><b>Settings</b><small>Network, RPC, local data</small></a><a href="./connect/"><b>Connect Wallet</b><small>Stellar wallet, testnet</small></a><a class="soon" aria-disabled="true"><b>Connect Discord<span class="soon-tag">SOON</span></b><small>SOON — not live yet</small></a></div><div class="grp"><h4>Developer</h4><a href="./api/"><b>API</b><small>HedgeUSD ID, API key, Agent API</small></a></div><div class="grp"><h4>Bantuan</h4><a href="./guide/"><b>How to Use</b><small>Deposit · hedge · prove · redeem</small></a><a href="./security/"><b>Security Rules</b><small>What users must obey</small></a><a href="./roadmap/"><b>Roadmap</b><small>Done, in progress, next</small></a><a href="./whitepaper/"><b>Whitepaper</b><small>Design, math, honest limits</small></a><a href="./architecture/"><b>Architecture</b><small>Vault, keeper adapter, proof</small></a></div></div>
+</div></div></header>
 <div class="wrap">
-<div class="hero">
-<div class="badges"><span class="badge">Stellar Hacks: Full Orbit</span><span class="badge b2">Stellar · Soroban testnet</span><span class="badge b3">Deadline 30 Dec 2026 03:00 WIB</span></div>
-<h1>A synthetic dollar whose<br><span class="grad">hedge backing is proven</span><br>onchain, on Stellar.</h1>
-<p class="lead">Deposit XLM into the HedgeUSD Soroban vault. A keeper attests the matching XLM perp short that neutralizes the price risk, the vault mints hUSD at 95% of collateral value, and <code>proof_of_hedge()</code> recomputes net backing from onchain records — so anyone can verify the dollar is backed, instead of trusting a report.</p>
-<div class="btns"><a class="btn primary" href="#proof">See the testnet proof</a><a class="btn ghost" href="https://github.com/Simplemon-41/hedgeusd-stellar">GitHub repo</a></div>
+<div class="hero-shell"><div class="hero-grid"></div>
+<span class="badge">Stellar Hacks: Full Orbit</span><span class="badge b2">Stellar · Soroban testnet</span><span class="badge b3">Proof-of-Hedge</span>
+<h1>Hedge<span class="grad">USD</span>.<br><span style="font-size:.52em">A dollar whose hedge is proven onchain.</span></h1>
+<p class="lead">Deposit XLM into the Soroban vault. A keeper attests the matching XLM perp short that neutralizes price risk, the vault mints hUSD at 95% of collateral value, and <code>proof_of_hedge()</code> recomputes net backing from onchain records — verify the dollar is backed instead of trusting a report.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn primary" href="proof/">See the testnet proof</a><a class="btn" href="vault/">Deposit &amp; mint</a><a class="btn" href="https://github.com/Simplemon-41/hedgeusd-stellar">GitHub repo</a></div>
 <div class="stats">
-<div class="stat"><b>95%</b><p>Mint ratio — 5% buffer, backing starts at 105.3%</p></div>
-<div class="stat"><b>1:1</b><p>Delta target: XLM long offset by attested perp short</p></div>
-<div class="stat"><b>Onchain</b><p>Collateral, supply, hedge record and proof in Soroban</p></div>
-<div class="stat"><b>~5 s</b><p>Stellar ledger close — proof refreshes every ledger</p></div>
-</div>
-</div>
+<div class="stat"><b>105.26%</b><p>Backing ratio — held through a simulated −20% shock</p></div>
+<div class="stat"><b>0%</b><p>Delta drift after keeper rebalance</p></div>
+<div class="stat"><b>95%</b><p>Mint ratio, 5% buffer</p></div>
+<div class="stat"><b>Onchain</b><p>Collateral, supply, hedge record, proof in Soroban</p></div>
+</div></div>
+<section><h2>Start here</h2><div class="quick">
+<a href="vault/"><b>Deposit XLM</b><small>Mint hUSD at 95% of value</small></a>
+<a href="proof/"><b>Proof of Hedge</b><small>Ratio, PnL, delta — from testnet</small></a>
+<a href="keeper/"><b>Keeper</b><small>Attest, settle, rebalance</small></a>
+<a href="risk/"><b>Risk simulator</b><small>Drag the price, watch it cancel</small></a>
+<a href="api/"><b>Build with API</b><small>HedgeUSD ID, API key, Agent API</small></a>
+<a href="guide/"><b>How to use</b><small>Deposit · hedge · prove · redeem</small></a>
+</div></section>
+<section><h2>Proof of hedge — Stellar testnet</h2>
+<p class="sub">Recorded exercise: 6,000 XLM deposited, delta-neutral short attested, simulated −20% shock, PnL settled, redemption, rebalance.</p>
 
-<section id="how">
-<h2>How it works</h2>
-<p class="sub">Most synthetic dollars ask you to trust that the hedge exists. HedgeUSD records the hedge in the vault contract and makes the backing ratio a public, recomputable function.</p>
-<div class="grid">
-<div class="card"><div class="num">1</div><h3>Deposit XLM</h3><p>XLM moves into the Soroban vault (native asset SAC). The vault mints hUSD at 95% of the collateral's USD value at the keeper-posted mark price.</p></div>
-<div class="card"><div class="num">2</div><h3>Attest the short</h3><p>The keeper opens a matching XLM perp short and attests its size and entry price onchain. Delta drift versus collateral is visible in the proof — under-hedging cannot hide.</p></div>
-<div class="card"><div class="num">3</div><h3>Prove backing</h3><p><code>proof_of_hedge()</code> returns collateral, short, entry/mark price, hedge PnL, net backing, supply, backing ratio and delta — computed by the contract, not by our website.</p></div>
-<div class="card"><div class="num">4</div><h3>Settle &amp; redeem</h3><p>Hedge PnL settles into the vault in XLM; entry resets to mark. Redeeming burns hUSD and releases a proportional share of collateral at net backing value.</p></div>
-</div>
-</section>
-
-<section id="proof">
-<h2>Proof of hedge — Stellar testnet</h2>
-<p class="sub">Snapshot of the real testnet exercise recorded in <code>proof.json</code> (deposits, hedge attestation, a simulated −20% price shock, PnL settlement, redemption). Verify live yourself with one command from the README, or open the contract on the explorer.</p>
-<div class="panel">
-<span class="live-tag" id="proof-tag">Loading testnet proof…</span>
+<div class="panel"><span class="tag" id="proof-tag">Loading testnet proof…</span>
 <div class="rows" id="proof-rows"></div>
 <div class="bar"><i id="proof-bar" style="width:0%"></i></div>
-<p style="color:var(--mut);font-size:14px;margin-top:14px" id="proof-note"></p>
-</div>
+<p style="color:var(--mut);font-size:14px;margin-top:14px" id="proof-note"></p></div>
 </section>
-
-<section id="sim">
-<h2>Shock simulator</h2>
-<p class="sub">Drag the XLM price and watch collateral value and hedge PnL cancel. This panel is a local simulation of the contract math — the panel above is the recorded testnet proof.</p>
-<div class="panel">
-<span class="demo-tag">Simulation — local math, not chain data</span>
-<div class="rows">
-<div class="row"><span>XLM price move</span><b id="s-move">0%</b></div>
-<div class="row"><span>Collateral value (6,000 XLM)</span><b id="s-coll">—</b></div>
-<div class="row"><span>Hedge PnL (short 6,000 XLM)</span><b id="s-pnl">—</b></div>
-<div class="row"><span>Net backing / hUSD supply</span><b id="s-ratio">—</b></div>
+<section><h2>How it works</h2><div class="grid">
+<div class="card"><div class="num">1</div><h3>Deposit XLM</h3><p>Collateral into the Soroban vault; mint hUSD at 95% of USD value.</p></div>
+<div class="card"><div class="num">2</div><h3>Attest the short</h3><p>Keeper records the matching perp short onchain; drift is public.</p></div>
+<div class="card"><div class="num">3</div><h3>Prove backing</h3><p><code>proof_of_hedge()</code> recomputes ratio and delta in the contract.</p></div>
+<div class="card"><div class="num">4</div><h3>Settle &amp; redeem</h3><p>PnL settles in XLM; redeem burns hUSD for proportional collateral.</p></div>
+</div></section>
 </div>
-<input type="range" id="s-range" min="-60" max="60" value="0" step="1" aria-label="XLM price move percent">
-</div>
-</section>
-
-<section id="arch">
-<h2>Architecture</h2>
-<p class="sub">One Soroban vault, one keeper adapter boundary. On Elysium/Hyperliquid the same HedgeUSD design reads the hedge through precompiles; on Stellar the keeper attests it — the vault accounting and proof stay identical.</p>
-<div class="arch">User ──deposit XLM──▶ HedgeVault (Soroban, Stellar testnet)
-                         │  mint / redeem hUSD (95% ratio)
-                         ├─ collateral ─▶ native XLM SAC custody
-                         ├─ keeper ─────▶ mark price + hedge attestation
-                         │                  (perp venue simulated on testnet)
-                         ├─ settle ─────▶ hedge PnL in XLM into vault
-                         └─ proof_of_hedge() ─▶ backing ratio + delta,
-                                                recomputed onchain
-Frontend: this page (static) · Agent API manifest in api/agent.json</div>
-</section>
-
-<section id="faq">
-<h2>FAQ</h2>
-<details><summary>What is real and what is simulated?</summary><p>Real on Stellar testnet: XLM collateral custody, hUSD mint/transfer/redeem, keeper price and hedge records, PnL settlement transfers, and the <code>proof_of_hedge()</code> computation. Simulated, and labeled as such: the perp venue itself (Stellar has no perp precompile, so the short is keeper-attested) and the −20% shock price in the demo exercise. The shock simulator panel is local math.</p></details>
-<details><summary>Why does backing stay at 105.3% after a −20% shock?</summary><p>Collateral loses 20% of its USD value; the delta-neutral short gains the same amount. Net backing is unchanged, and hUSD was minted at 95% of collateral value, so the ratio holds at 1/0.95 ≈ 105.3%.</p></details>
-<details><summary>Can the keeper steal funds?</summary><p>The keeper can only post prices, attest the hedge and settle PnL. It cannot withdraw collateral or mint hUSD. A dishonest attestation would show up as delta drift in the public proof; production would need a bonded keeper or a venue with onchain position reads.</p></details>
-<details><summary>Is this the same HedgeUSD as the Kinetiq build?</summary><p>Same product design, different chain implementation. The Kinetiq Elysium version (hedgeusd.cmd.page) reads the hedge through HyperCore precompiles during its January building window; this Stellar version was built fresh in Soroban for Stellar Hacks: Full Orbit.</p></details>
-<details><summary>Mainnet?</summary><p>No. Testnet hackathon build, unaudited, not financial advice. Mainnet would need an audit, a real perp venue integration and a bonded keeper.</p></details>
-</section>
-</div>
-
 <footer><div class="wrap">
 <p><b>HedgeUSD on Stellar</b> — Proof-of-Hedge Synthetic Dollar. Built for Stellar Hacks: Full Orbit (DoraHacks). Testnet only; nothing here is financial advice.</p>
-<p style="margin-top:8px">Repo: <a href="https://github.com/Simplemon-41/hedgeusd-stellar">github.com/Simplemon-41/hedgeusd-stellar</a></p>
+<p style="margin-top:8px">Repo: <a href="https://github.com/Simplemon-41/hedgeusd-stellar">github.com/Simplemon-41/hedgeusd-stellar</a> · Vault: <span class="mono" data-vault-id>loading…</span></p>
 </div></footer>
-
-<script>
-(function(){
-  function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
-  function row(k,v){return '<div class="row"><span>'+k+'</span><b>'+v+'</b></div>';}
-  fetch('config.json').then(function(r){return r.json();}).then(function(cfg){
-    var p=cfg.proof, a=p.proof_after_shock, S=1e7;
-    document.getElementById('proof-tag').textContent='Testnet proof · ledger '+p.ledger;
-    document.getElementById('proof-rows').innerHTML =
-      row('Vault contract','<span class="mono">'+cfg.vault+'</span>')+
-      row('XLM collateral in vault',fmt(a.collateral_xlm/S,0)+' XLM')+
-      row('Attested perp short','−'+fmt(a.hedge_short_xlm/S,0)+' XLM @ $'+fmt(a.hedge_entry_price/S,4))+
-      row('Mark price after simulated −20% shock','$'+fmt(a.mark_price/S,4)+' (source: '+p.price_source+')')+
-      row('Collateral value','$'+fmt(a.collateral_usd/S,2))+
-      row('Hedge PnL','+$'+fmt(a.hedge_pnl_usd/S,2))+
-      row('Net backing','$'+fmt(a.net_backing_usd/S,2))+
-      row('hUSD supply',fmt(a.husd_supply/S,2)+' hUSD')+
-      row('Backing ratio',fmt(a.backing_ratio_bps/100,2)+'%')+
-      row('Delta drift',fmt(a.delta_bps/100,2)+'%')+
-      row('PnL settled into vault',fmt(p.settled_xlm_stroops/S,0)+' XLM')+
-      row('Alice redeemed',fmt(p.redeemed_xlm_stroops/S,0)+' XLM');
-    document.getElementById('proof-bar').style.width=Math.min(100,a.backing_ratio_bps/100-5)+'%';
-    document.getElementById('proof-note').innerHTML='Verify: <a href="'+cfg.deployment.explorer+'">contract on stellar.expert</a> · or run <code>stellar contract invoke --id '+cfg.vault+' --network testnet -- proof_of_hedge</code>. '+p.hedge_label+'.';
-  }).catch(function(){
-    document.getElementById('proof-tag').textContent='Proof snapshot unavailable — see proof.json in repo';
-  });
-  // simulator: 6,000 XLM collateral, short 6,000 @ entry, supply 95% of entry value
-  var entry=0.30, coll=6000, supply=coll*entry*0.95;
-  function tick(){
-    var move=+document.getElementById('s-range').value;
-    var px=entry*(1+move/100);
-    var collUsd=coll*px, pnl=(entry-px)*coll, net=collUsd+pnl;
-    document.getElementById('s-move').textContent=(move>0?'+':'')+move+'%  ($'+fmt(px,3)+')';
-    document.getElementById('s-coll').textContent='$'+fmt(collUsd,0);
-    document.getElementById('s-pnl').textContent=(pnl>=0?'+$':'−$')+fmt(Math.abs(pnl),0);
-    document.getElementById('s-ratio').textContent='$'+fmt(net,0)+' / '+fmt(supply,0)+' hUSD = '+fmt(net/supply*100,1)+'%';
-  }
-  document.getElementById('s-range').addEventListener('input',tick); tick();
-})();
-</script>
-</body>
-</html>
+<script src="./app.js"></script>
+</body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet — HedgeUSD on Stellar</title>
+<meta name="description" content="Connect Freighter or Varial on Stellar testnet. No wallet detected means we say so — never a fake connection.">
+<meta property="og:title" content="Wallet — HedgeUSD on Stellar">
+<meta property="og:description" content="Connect Freighter or Varial on Stellar testnet. No wallet detected means we say so — never a fake connection.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/banner-1280x640.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="../assets/banner-x-1500x500.png">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-base="../">
+<header class="top"><div class="wrap nav">
+<a class="logo" href="../"><img src="../assets/logo-512.png" alt="HedgeUSD logo">Hedge<span>USD</span><small>on Stellar</small></a>
+<div class="sp">
+<a class="btn primary" href="../api/">API</a>
+<button class="btn" id="menu-btn" aria-haspopup="menu">☰ MENU ▾</button>
+<button class="btn" id="wallet-btn">Connect Wallet</button>
+<div class="menu" id="menu" role="menu" aria-label="Site menu"><div class="grp"><h4>Produk</h4><a href="../vault/"><b>Vault</b><small>Deposit XLM, mint hUSD</small></a><a href="../proof/"><b>Proof of Hedge</b><small>Backing ratio, recomputed onchain</small></a><a href="../keeper/"><b>Keeper</b><small>Attest short, settle PnL, rebalance</small></a><a href="../risk/"><b>Risk</b><small>Shock simulator, limits, failure modes</small></a></div><div class="grp"><h4>Token & Dana</h4><a href="../husd/"><b>hUSD Token</b><small>Supply, ratio, contract IDs</small></a><a href="../faucet/"><b>Faucet</b><small>Free testnet XLM (friendbot)</small></a><a class="soon" aria-disabled="true"><b>Swap<span class="soon-tag">SOON</span></b><small>SOON — not live yet</small></a><a href="../transfer/"><b>Transfer</b><small>Send hUSD to a wallet</small></a></div><div class="grp"><h4>Akun</h4><a href="../profile/"><b>Profile</b><small>Wallet & HedgeUSD ID status</small></a><a href="../wallet/"><b>Wallet</b><small>Freighter / Varial connection</small></a><a href="../settings/"><b>Settings</b><small>Network, RPC, local data</small></a><a href="../connect/"><b>Connect Wallet</b><small>Stellar wallet, testnet</small></a><a class="soon" aria-disabled="true"><b>Connect Discord<span class="soon-tag">SOON</span></b><small>SOON — not live yet</small></a></div><div class="grp"><h4>Developer</h4><a href="../api/"><b>API</b><small>HedgeUSD ID, API key, Agent API</small></a></div><div class="grp"><h4>Bantuan</h4><a href="../guide/"><b>How to Use</b><small>Deposit · hedge · prove · redeem</small></a><a href="../security/"><b>Security Rules</b><small>What users must obey</small></a><a href="../roadmap/"><b>Roadmap</b><small>Done, in progress, next</small></a><a href="../whitepaper/"><b>Whitepaper</b><small>Design, math, honest limits</small></a><a href="../architecture/"><b>Architecture</b><small>Vault, keeper adapter, proof</small></a></div></div>
+</div></div></header>
+<div class="wrap">
+<section><h2>Wallet</h2>
+<p class="sub">Connect Freighter/Varial to use wallet-gated features (HedgeUSD ID + API key generation). If no Stellar wallet extension is detected, the button says so plainly.</p>
+<div class="panel"><div class="rows">
+<div class="row"><span>Status</span><b data-wallet-status>Not connected</b></div>
+</div>
+<button class="btn primary" style="margin-top:16px" onclick="HUSD.connectWallet()">Connect Wallet</button>
+<p style="color:var(--mut);margin-top:12px">Testnet only. HedgeUSD never asks for your secret key or seed phrase — signing belongs to your wallet.</p></div></section></div>
+<footer><div class="wrap">
+<p><b>HedgeUSD on Stellar</b> — Proof-of-Hedge Synthetic Dollar. Built for Stellar Hacks: Full Orbit (DoraHacks). Testnet only; nothing here is financial advice.</p>
+<p style="margin-top:8px">Repo: <a href="https://github.com/Simplemon-41/hedgeusd-stellar">github.com/Simplemon-41/hedgeusd-stellar</a> · Vault: <span class="mono" data-vault-id>loading…</span></p>
+</div></footer>
+<script src="../app.js"></script>
+</body></html>

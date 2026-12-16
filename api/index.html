@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API — HedgeUSD on Stellar</title>
+<meta name="description" content="HedgeUSD ID and API key generation (wallet-gated, local), plus the Agent API manifest.">
+<meta property="og:title" content="API — HedgeUSD on Stellar">
+<meta property="og:description" content="HedgeUSD ID and API key generation (wallet-gated, local), plus the Agent API manifest.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/banner-1280x640.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="../assets/banner-x-1500x500.png">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-base="../">
+<header class="top"><div class="wrap nav">
+<a class="logo" href="../"><img src="../assets/logo-512.png" alt="HedgeUSD logo">Hedge<span>USD</span><small>on Stellar</small></a>
+<div class="sp">
+<a class="btn primary" href="../api/">API</a>
+<button class="btn" id="menu-btn" aria-haspopup="menu">☰ MENU ▾</button>
+<button class="btn" id="wallet-btn">Connect Wallet</button>
+<div class="menu" id="menu" role="menu" aria-label="Site menu"><div class="grp"><h4>Produk</h4><a href="../vault/"><b>Vault</b><small>Deposit XLM, mint hUSD</small></a><a href="../proof/"><b>Proof of Hedge</b><small>Backing ratio, recomputed onchain</small></a><a href="../keeper/"><b>Keeper</b><small>Attest short, settle PnL, rebalance</small></a><a href="../risk/"><b>Risk</b><small>Shock simulator, limits, failure modes</small></a></div><div class="grp"><h4>Token & Dana</h4><a href="../husd/"><b>hUSD Token</b><small>Supply, ratio, contract IDs</small></a><a href="../faucet/"><b>Faucet</b><small>Free testnet XLM (friendbot)</small></a><a class="soon" aria-disabled="true"><b>Swap<span class="soon-tag">SOON</span></b><small>SOON — not live yet</small></a><a href="../transfer/"><b>Transfer</b><small>Send hUSD to a wallet</small></a></div><div class="grp"><h4>Akun</h4><a href="../profile/"><b>Profile</b><small>Wallet & HedgeUSD ID status</small></a><a href="../wallet/"><b>Wallet</b><small>Freighter / Varial connection</small></a><a href="../settings/"><b>Settings</b><small>Network, RPC, local data</small></a><a href="../connect/"><b>Connect Wallet</b><small>Stellar wallet, testnet</small></a><a class="soon" aria-disabled="true"><b>Connect Discord<span class="soon-tag">SOON</span></b><small>SOON — not live yet</small></a></div><div class="grp"><h4>Developer</h4><a href="../api/"><b>API</b><small>HedgeUSD ID, API key, Agent API</small></a></div><div class="grp"><h4>Bantuan</h4><a href="../guide/"><b>How to Use</b><small>Deposit · hedge · prove · redeem</small></a><a href="../security/"><b>Security Rules</b><small>What users must obey</small></a><a href="../roadmap/"><b>Roadmap</b><small>Done, in progress, next</small></a><a href="../whitepaper/"><b>Whitepaper</b><small>Design, math, honest limits</small></a><a href="../architecture/"><b>Architecture</b><small>Vault, keeper adapter, proof</small></a></div></div>
+</div></div></header>
+<div class="wrap">
+<section><h2>API — HedgeUSD ID, API key, Agent API</h2>
+<p class="sub">Generate a HedgeUSD ID and API key for your own agent/SDK. Generation requires a connected wallet, like SealedPay. Honest limit: this is a static site with no server, so the key is a local identity for your own tooling — only its SHA-256 hash is stored, in your browser. Onchain actions still use your own wallet.</p>
+<div class="grid">
+<div class="card"><h3>HedgeUSD ID</h3><p class="mono" id="id-out">Not generated</p>
+<button class="btn primary" id="gen-id" data-needs-wallet disabled style="margin-top:12px">Generate ID (connect wallet first)</button></div>
+<div class="card"><h3>API key</h3><p class="mono" id="key-out">Not generated</p>
+<button class="btn primary" id="gen-key" data-needs-wallet disabled style="margin-top:12px">Generate API key (connect wallet first)</button></div>
+<div class="card"><h3>Agent API</h3><p>Machine manifest: <a href="../api/agent.json"><code>api/agent.json</code></a> · LLM brief: <a href="../llms.txt"><code>llms.txt</code></a></p>
+<p style="margin-top:8px">Actions: <code>hedge.proof</code> (read-only), <code>hedge.deposit</code>, <code>hedge.redeem</code> — fund-moving actions require human approval and wallet signature.</p></div>
+</div></section></div>
+<footer><div class="wrap">
+<p><b>HedgeUSD on Stellar</b> — Proof-of-Hedge Synthetic Dollar. Built for Stellar Hacks: Full Orbit (DoraHacks). Testnet only; nothing here is financial advice.</p>
+<p style="margin-top:8px">Repo: <a href="https://github.com/Simplemon-41/hedgeusd-stellar">github.com/Simplemon-41/hedgeusd-stellar</a> · Vault: <span class="mono" data-vault-id>loading…</span></p>
+</div></footer>
+<script src="../app.js"></script>
+</body></html>

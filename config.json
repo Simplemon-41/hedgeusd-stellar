@@ -1,1 +1,74 @@
-{"network":"testnet","vault":"","deployment":{"explorer":"#"},"proof":null}
+{
+  "network": "testnet",
+  "vault": "CCB5G3GAVNAGZRYFWXYL5SXGW3WO72G37AQWR2U6KGIDENJXFZMZCVEO",
+  "deployment": {
+    "network": "testnet",
+    "vault": "CCB5G3GAVNAGZRYFWXYL5SXGW3WO72G37AQWR2U6KGIDENJXFZMZCVEO",
+    "collateral_token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "admin": "GCHUIGWEP25UQFU3OBFWBHMIKR3KSADZDYBAS2OU2IPZDO72TWBUZRHF",
+    "keeper": "GBHNBXEY42AA2GY2COSGKGDLVOB67OKSK3NHWSFSMWZHGQMYESD56S5V",
+    "alice": "GCE4XT443GW5TOWDKB43HIWT7HWPRHHS2FARGX3WI6AD436U5SOKF5QQ",
+    "bob": "GAFKZDCK2FXZUIRXMY5MXC2VX7OB72JACQF6BZ6QMCMSEWSOFTGEGVKW",
+    "explorer": "https://stellar.expert/explorer/testnet/contract/CCB5G3GAVNAGZRYFWXYL5SXGW3WO72G37AQWR2U6KGIDENJXFZMZCVEO"
+  },
+  "proof": {
+    "network": "testnet",
+    "vault": "CCB5G3GAVNAGZRYFWXYL5SXGW3WO72G37AQWR2U6KGIDENJXFZMZCVEO",
+    "ledger": 6284958,
+    "recorded_at_unix": 1797448446,
+    "price_source": "coingecko",
+    "initial_price_scaled": 1130330,
+    "shock_price_scaled": 904264,
+    "shock_label": "simulated -20% price shock posted by keeper",
+    "hedge_label": "keeper-attested short; perp venue simulated on testnet",
+    "minted_alice": "4295254000",
+    "minted_bob": "2147627000",
+    "proof_before_shock": {
+      "backing_ratio_bps": "10526",
+      "collateral_usd": "6781980000",
+      "collateral_xlm": "60000000000",
+      "delta_bps": "0",
+      "hedge_entry_price": "1130330",
+      "hedge_ledger": 6284955,
+      "hedge_pnl_usd": "0",
+      "hedge_short_xlm": "60000000000",
+      "husd_supply": "6442881000",
+      "mark_price": "1130330",
+      "net_backing_usd": "6781980000",
+      "price_ledger": 6284952,
+      "rebalances": 1
+    },
+    "proof_after_shock": {
+      "backing_ratio_bps": "10526",
+      "collateral_usd": "5425584000",
+      "collateral_xlm": "60000000000",
+      "delta_bps": "0",
+      "hedge_entry_price": "1130330",
+      "hedge_ledger": 6284955,
+      "hedge_pnl_usd": "1356396000",
+      "hedge_short_xlm": "60000000000",
+      "husd_supply": "6442881000",
+      "mark_price": "904264",
+      "net_backing_usd": "6781980000",
+      "price_ledger": 6284956,
+      "rebalances": 1
+    },
+    "settled_xlm_stroops": "15000000000",
+    "redeemed_xlm_stroops": "25000000000",
+    "proof_final": {
+      "backing_ratio_bps": "10526",
+      "collateral_usd": "4521320000",
+      "collateral_xlm": "50000000000",
+      "delta_bps": "0",
+      "hedge_entry_price": "904264",
+      "hedge_ledger": 6284963,
+      "hedge_pnl_usd": "0",
+      "hedge_short_xlm": "50000000000",
+      "husd_supply": "4295254000",
+      "mark_price": "904264",
+      "net_backing_usd": "4521320000",
+      "price_ledger": 6284956,
+      "rebalances": 2
+    }
+  }
+}

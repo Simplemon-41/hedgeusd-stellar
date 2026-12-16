@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault — HedgeUSD on Stellar</title>
+<meta name="description" content="Deposit XLM into the HedgeUSD Soroban vault and mint hUSD at 95% of collateral value.">
+<meta property="og:title" content="Vault — HedgeUSD on Stellar">
+<meta property="og:description" content="Deposit XLM into the HedgeUSD Soroban vault and mint hUSD at 95% of collateral value.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/banner-1280x640.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="../assets/banner-x-1500x500.png">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-base="../">
+<header class="top"><div class="wrap nav">
+<a class="logo" href="../"><img src="../assets/logo-512.png" alt="HedgeUSD logo">Hedge<span>USD</span><small>on Stellar</small></a>
+<div class="sp">
+<a class="btn primary" href="../api/">API</a>
+<button class="btn" id="menu-btn" aria-haspopup="menu">☰ MENU ▾</button>
+<button class="btn" id="wallet-btn">Connect Wallet</button>
+<div class="menu" id="menu" role="menu" aria-label="Site menu"><div class="grp"><h4>Produk</h4><a href="../vault/"><b>Vault</b><small>Deposit XLM, mint hUSD</small></a><a href="../proof/"><b>Proof of Hedge</b><small>Backing ratio, recomputed onchain</small></a><a href="../keeper/"><b>Keeper</b><small>Attest short, settle PnL, rebalance</small></a><a href="../risk/"><b>Risk</b><small>Shock simulator, limits, failure modes</small></a></div><div class="grp"><h4>Token & Dana</h4><a href="../husd/"><b>hUSD Token</b><small>Supply, ratio, contract IDs</small></a><a href="../faucet/"><b>Faucet</b><small>Free testnet XLM (friendbot)</small></a><a class="soon" aria-disabled="true"><b>Swap<span class="soon-tag">SOON</span></b><small>SOON — not live yet</small></a><a href="../transfer/"><b>Transfer</b><small>Send hUSD to a wallet</small></a></div><div class="grp"><h4>Akun</h4><a href="../profile/"><b>Profile</b><small>Wallet & HedgeUSD ID status</small></a><a href="../wallet/"><b>Wallet</b><small>Freighter / Varial connection</small></a><a href="../settings/"><b>Settings</b><small>Network, RPC, local data</small></a><a href="../connect/"><b>Connect Wallet</b><small>Stellar wallet, testnet</small></a><a class="soon" aria-disabled="true"><b>Connect Discord<span class="soon-tag">SOON</span></b><small>SOON — not live yet</small></a></div><div class="grp"><h4>Developer</h4><a href="../api/"><b>API</b><small>HedgeUSD ID, API key, Agent API</small></a></div><div class="grp"><h4>Bantuan</h4><a href="../guide/"><b>How to Use</b><small>Deposit · hedge · prove · redeem</small></a><a href="../security/"><b>Security Rules</b><small>What users must obey</small></a><a href="../roadmap/"><b>Roadmap</b><small>Done, in progress, next</small></a><a href="../whitepaper/"><b>Whitepaper</b><small>Design, math, honest limits</small></a><a href="../architecture/"><b>Architecture</b><small>Vault, keeper adapter, proof</small></a></div></div>
+</div></div></header>
+<div class="wrap">
+<section><h2>Vault — deposit XLM, mint hUSD</h2>
+<p class="sub">XLM moves into the Soroban vault (native asset SAC custody). The vault mints hUSD at 95% of the collateral's USD value at the keeper-posted mark price — a 5% buffer, so backing starts at 105.26%.</p>
+<div class="grid">
+<div class="card"><h3>Deposit calculator</h3><p>Simulation of the contract math. Real deposits are signed by your wallet via the contract call below.</p>
+<label>XLM amount</label><input type="number" id="calc-amount" value="4000" min="0">
+<label>XLM price (USD)</label><input type="number" id="calc-price" step="0.0001" min="0">
+<div class="rows"><div class="row"><span>You mint</span><b id="calc-out">—</b></div></div></div>
+<div class="card"><h3>Deposit on testnet</h3><p>Vault contract:</p><p class="mono" data-vault-id>loading…</p>
+<p style="margin-top:10px"><code>stellar contract invoke --id &lt;vault&gt; --source &lt;you&gt; --network testnet -- deposit --user &lt;you&gt; --amount 40000000000</code></p>
+<p style="margin-top:10px">Amount is in stroops (1 XLM = 10,000,000). Get free testnet XLM from the <a href="../faucet/">Faucet</a> page.</p></div>
+<div class="card"><h3>Redeem</h3><p>Burn hUSD and release a proportional share of vault collateral at net backing value. In the recorded exercise Alice redeemed half her hUSD and received 2,500 XLM after PnL settlement.</p>
+<p style="margin-top:10px"><code>… -- redeem --user &lt;you&gt; --husd_amount &lt;units&gt;</code></p></div>
+</div></section></div>
+<footer><div class="wrap">
+<p><b>HedgeUSD on Stellar</b> — Proof-of-Hedge Synthetic Dollar. Built for Stellar Hacks: Full Orbit (DoraHacks). Testnet only; nothing here is financial advice.</p>
+<p style="margin-top:8px">Repo: <a href="https://github.com/Simplemon-41/hedgeusd-stellar">github.com/Simplemon-41/hedgeusd-stellar</a> · Vault: <span class="mono" data-vault-id>loading…</span></p>
+</div></footer>
+<script src="../app.js"></script>
+</body></html>
